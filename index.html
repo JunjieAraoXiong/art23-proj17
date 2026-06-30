@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tune Back In — A Grounding Algorithm</title>
+<title>Tune Back In: A Grounding Algorithm</title>
 <meta name="description" content="A grounding algorithm. When I drift out of the song, I tune back in." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>&#9834;</text></svg>" />
-<meta property="og:title" content="Tune Back In — A Grounding Algorithm" />
+<meta property="og:title" content="Tune Back In: A Grounding Algorithm" />
 <meta property="og:description" content="When I drift out of the song, this is how I find my rhythm again. An interactive grounding algorithm." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -236,7 +236,7 @@
   @keyframes ring{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.35);opacity:0;}}
   @media (max-width:520px){ .music-toggle .mlabel{display:none;} .music-toggle{padding:14px;} }
 
-  /* encore — the fun part */
+  /* encore: the fun part */
   .encore{position:relative;z-index:1;text-align:center;padding:74px 24px 20px;border-top:1px solid var(--line);}
   .encore .eyebrow{margin-bottom:14px;}
   .encore h2{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(30px,5.5vw,46px);margin:0 0 14px;}
@@ -294,7 +294,7 @@
     <div class="num">Step One</div>
     <h2>Find the beat.</h2>
     <div class="body">
-      <p>Put both feet on the floor. Tap slowly — one, two, three, four. The floor is the first drum. <strong>You are not floating. You have rhythm.</strong></p>
+      <p>Put both feet on the floor. Tap slowly: one, two, three, four. The floor is the first drum. <strong>You are not floating. You have rhythm.</strong></p>
     </div>
     <span class="caption"><span class="dot"></span>feet on floor · 1 · 2 · 3 · 4</span>
     <div class="panel">
@@ -311,7 +311,7 @@
     <div class="num">Step Two</div>
     <h2>Listen for the notes in the room.</h2>
     <div class="body">
-      <p>Name five things around you. The room is not empty — <strong>it is already making music.</strong></p>
+      <p>Name five things around you. The room is not empty, <strong>it is already making music.</strong></p>
     </div>
     <span class="caption alt">name five · tap to tune</span>
     <div class="panel">
@@ -349,7 +349,7 @@
     <div class="num">Step Four</div>
     <h2>Make a chord.</h2>
     <div class="body">
-      <p>Think of one person who knows your name — a friend, a neighbor, a family member, a classmate. If someone is here with you, teach them the beat. <strong>Grounding is not only inside me. It happens between people too.</strong></p>
+      <p>Think of one person who knows your name: a friend, a neighbor, a family member, a classmate. If someone is here with you, teach them the beat. <strong>Grounding is not only inside me. It happens between people too.</strong></p>
     </div>
     <span class="caption alt">connection grounds you too</span>
     <div class="panel">
@@ -393,14 +393,14 @@
     <span>I have rhythm.</span>
     <span>I am part of the song.</span>
   </h3>
-  <div class="end">— end algorithm —</div>
+  <div class="end">· end algorithm ·</div>
 </section>
 
 <!-- ENCORE (the fun part) -->
 <section class="encore reveal">
   <div class="eyebrow">Encore</div>
   <h2>No wrong notes.</h2>
-  <p class="encore-sub">The algorithm is finished. There are no instructions now — just play. Every note belongs.</p>
+  <p class="encore-sub">The algorithm is finished. There are no instructions now, just play. Every note belongs.</p>
   <p class="encore-hint">Tap the keys, or use your keyboard: A S D F G H J K</p>
   <div class="keyboard" id="keyboard"></div>
 </section>
@@ -408,9 +408,9 @@
 <footer class="wrap">
   <h4>On the process</h4>
   <p><em>Tune Back In</em> treats grounding as re-tuning. When I get anxious I feel like a note that has drifted out of its song, so I built a five-step algorithm to tune myself back into my body, my room, and the people around me.</p>
-  <p>The piece is built in layers — live action, text cards that label each step like lines of code, musical-note graphics and sound waves, and an audio layer made from real sounds: taps, breath, humming. Each layer enters one at a time, so you can feel the piece coming into focus. Grounding isn't only internal — it makes a chord with the people in your life.</p>
+  <p>The piece is built in layers: live action, text cards that label each step like lines of code, musical-note graphics and sound waves, and an audio layer made from real sounds: taps, breath, humming. Each layer enters one at a time, so you can feel the piece coming into focus. Grounding isn't only internal. It makes a chord with the people in your life.</p>
   <p class="meta">ART 23 · Project 17 · in character as a lost note searching for its song.</p>
-  <p class="meta">Music: Claude Debussy, <em>Clair de Lune</em> (Suite Bergamasque, 1905). Recording: Sula Levitch, 1945 — public domain, via the Internet Archive.</p>
+  <p class="meta">Music: Claude Debussy, <em>Clair de Lune</em> (Suite Bergamasque, 1905). Recording: Sula Levitch, 1945, public domain, via the Internet Archive.</p>
 </footer>
 
 <script>
@@ -656,7 +656,7 @@
   /* ---------- easter egg: tap the hero note for a little flourish ---------- */
   var glyph=document.querySelector('.hero .glyph');
   if(glyph){
-    glyph.setAttribute('title','(psst — tap me)');
+    glyph.setAttribute('title','(psst... tap me)');
     glyph.addEventListener('click',function(){
       var a=ctx(); if(a&&a.state==='suspended'){a.resume();}
       var r=glyph.getBoundingClientRect();
