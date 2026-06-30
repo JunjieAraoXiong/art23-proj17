@@ -270,7 +270,7 @@
 <div id="progress"></div>
 <div class="notes-bg" id="notesBg" aria-hidden="true"></div>
 
-<audio id="music" loop preload="auto" src="clair-de-lune.mp3"></audio>
+<audio id="music" loop autoplay preload="auto" src="clair-de-lune.mp3"></audio>
 <button id="musicToggle" class="music-toggle idle" aria-label="Play Clair de Lune">
   <span class="mi">&#9834;</span>
   <span class="mlabel">Play Clair de Lune</span>
@@ -547,7 +547,7 @@
     });
   });
 
-  /* ---------- background music: Clair de Lune (click to play) ---------- */
+  /* ---------- background music: Clair de Lune (autoplay, with gesture fallback) ---------- */
   var music=document.getElementById("music");
   var mt=document.getElementById("musicToggle");
   var mlabel=mt.querySelector(".mlabel");
@@ -557,25 +557,41 @@
     var steps=24, i=0, from=music.volume, dv=(to-from)/steps;
     fadeTimer=setInterval(function(){
       i++; music.volume=Math.min(1,Math.max(0,from+dv*i));
-      if(i>=steps){ clearInterval(fadeTimer); fadeTimer=null; if(to===0){music.pause();} }
+      if(i>=steps){ clearInterval(fadeTimer); fadeTimer=null; if(to<=0){music.pause();} }
     }, ms/steps);
   }
-  mt.addEventListener("click",function(){
+  function setPlayingUI(on){
+    if(on){ mt.classList.add("playing"); mt.classList.remove("idle"); mlabel.textContent="Clair de Lune"; }
+    else { mt.classList.remove("playing"); mlabel.textContent="Play Clair de Lune"; }
+  }
+
+  // Browsers block audio-with-sound until the user interacts. So: try to autoplay
+  // immediately, and if blocked, start on the very first interaction anywhere.
+  var GEV=['pointerdown','keydown','touchstart','click','scroll'];
+  function armGesture(){ GEV.forEach(function(e){ window.addEventListener(e,onGesture,true); }); }
+  function disarmGesture(){ GEV.forEach(function(e){ window.removeEventListener(e,onGesture,true); }); }
+  function onGesture(e){ if(e&&mt.contains(e.target)) return; disarmGesture(); playMusic(); }
+
+  function playMusic(){
     var a=ctx(); if(a&&a.state==="suspended"){a.resume();}
-    mt.classList.remove("idle");
-    if(music.paused){
-      music.volume=0;
-      var p=music.play();
-      if(p&&p.catch){ p.catch(function(){}); }
-      fade(TARGET_VOL,1400);
-      mt.classList.add("playing");
-      mlabel.textContent="Clair de Lune";
+    if(!music.paused) return;
+    music.volume=0;
+    var p=music.play();
+    if(p&&p.then){
+      p.then(function(){ disarmGesture(); setPlayingUI(true); fade(TARGET_VOL,1400); })
+       .catch(function(){ setPlayingUI(false); armGesture(); }); // blocked → wait for a gesture
     } else {
-      fade(0,800);
-      mt.classList.remove("playing");
-      mlabel.textContent="Play Clair de Lune";
+      setPlayingUI(true); fade(TARGET_VOL,1400);
     }
+  }
+  function pauseMusic(){ disarmGesture(); fade(0,800); setPlayingUI(false); }
+
+  mt.addEventListener("click",function(){
+    disarmGesture();
+    if(music.paused){ playMusic(); } else { pauseMusic(); }
   });
+
+  playMusic(); // best-effort autoplay on load
 
   /* ---------- finale: resolve note onto staff ---------- */
   var staff=document.getElementById("staff");
