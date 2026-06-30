@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tune Back In — A Grounding Algorithm</title>
 <meta name="description" content="A grounding algorithm. When I drift out of the song, I tune back in." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>&#9834;</text></svg>" />
+<meta property="og:title" content="Tune Back In — A Grounding Algorithm" />
+<meta property="og:description" content="When I drift out of the song, this is how I find my rhythm again. An interactive grounding algorithm." />
+<meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -211,6 +215,27 @@
   /* sound toggle */
   .soundnote{font-size:13px;color:var(--ink-soft);margin-top:12px;font-style:italic;}
 
+  /* music control */
+  .music-toggle{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--ink);color:var(--paper);border:none;cursor:pointer;
+    padding:11px 17px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:600;
+    letter-spacing:.04em;box-shadow:0 12px 34px -12px rgba(40,33,22,.5);transition:transform .15s, background .2s;
+  }
+  .music-toggle:hover{transform:translateY(-2px);}
+  .music-toggle .mi{font-size:16px;line-height:1;display:inline-block;}
+  .music-toggle.playing{background:var(--accent);}
+  .music-toggle.playing .mi{animation:spin 4.5s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  /* gentle attention ring before first play */
+  .music-toggle.idle::after{
+    content:"";position:absolute;inset:-4px;border-radius:999px;
+    border:2px solid var(--accent);opacity:.7;animation:ring 2.4s ease-out infinite;
+  }
+  @keyframes ring{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.35);opacity:0;}}
+  @media (max-width:520px){ .music-toggle .mlabel{display:none;} .music-toggle{padding:14px;} }
+
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;transition:none!important;}
     .reveal{opacity:1;transform:none;}
@@ -220,6 +245,12 @@
 <body>
 <div id="progress"></div>
 <div class="notes-bg" id="notesBg" aria-hidden="true"></div>
+
+<audio id="music" loop preload="auto" src="clair-de-lune.mp3"></audio>
+<button id="musicToggle" class="music-toggle idle" aria-label="Play Clair de Lune">
+  <span class="mi">&#9834;</span>
+  <span class="mlabel">Play Clair de Lune</span>
+</button>
 
 <header class="hero">
   <div class="eyebrow">A Grounding Algorithm</div>
@@ -346,6 +377,7 @@
   <p><em>Tune Back In</em> treats grounding as re-tuning. When I get anxious I feel like a note that has drifted out of its song, so I built a five-step algorithm to tune myself back into my body, my room, and the people around me.</p>
   <p>The piece is built in layers — live action, text cards that label each step like lines of code, musical-note graphics and sound waves, and an audio layer made from real sounds: taps, breath, humming. Each layer enters one at a time, so you can feel the piece coming into focus. Grounding isn't only internal — it makes a chord with the people in your life.</p>
   <p class="meta">ART 23 · Project 17 · in character as a lost note searching for its song.</p>
+  <p class="meta">Music: Claude Debussy, <em>Clair de Lune</em> (Suite Bergamasque, 1905). Recording: Sula Levitch, 1945 — public domain, via the Internet Archive.</p>
 </footer>
 
 <script>
@@ -480,6 +512,36 @@
         tone(scale[Math.min(idx,4)],0,0.4,"sine",.14);
       }
     });
+  });
+
+  /* ---------- background music: Clair de Lune (click to play) ---------- */
+  var music=document.getElementById("music");
+  var mt=document.getElementById("musicToggle");
+  var mlabel=mt.querySelector(".mlabel");
+  var fadeTimer=null, TARGET_VOL=0.42;
+  function fade(to,ms){
+    if(fadeTimer){clearInterval(fadeTimer);}
+    var steps=24, i=0, from=music.volume, dv=(to-from)/steps;
+    fadeTimer=setInterval(function(){
+      i++; music.volume=Math.min(1,Math.max(0,from+dv*i));
+      if(i>=steps){ clearInterval(fadeTimer); fadeTimer=null; if(to===0){music.pause();} }
+    }, ms/steps);
+  }
+  mt.addEventListener("click",function(){
+    var a=ctx(); if(a&&a.state==="suspended"){a.resume();}
+    mt.classList.remove("idle");
+    if(music.paused){
+      music.volume=0;
+      var p=music.play();
+      if(p&&p.catch){ p.catch(function(){}); }
+      fade(TARGET_VOL,1400);
+      mt.classList.add("playing");
+      mlabel.textContent="Clair de Lune";
+    } else {
+      fade(0,800);
+      mt.classList.remove("playing");
+      mlabel.textContent="Play Clair de Lune";
+    }
   });
 
   /* ---------- finale: resolve note onto staff ---------- */
